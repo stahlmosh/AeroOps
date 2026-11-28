@@ -1,0 +1,13 @@
+AeroOps UI refresh
+
+To apply this refresh to your existing project:
+
+1. Stop the running Flask server in VS Code with Ctrl+C.
+2. Extract this folder's contents into D:\codes\AeroOps and allow Windows to replace the matching files.
+3. Start AeroOps again from the VS Code terminal:
+
+   .venv\Scripts\python -m flask --app app run --debug
+
+This update changes app.py, templates/base.html, templates/dashboard.html,
+templates/flights.html, templates/directory.html, and static/style.css. It
+does not change the MySQL schema or existing database records.

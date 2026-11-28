@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Airport Operations{% endblock %} · AeroOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='interaction-effects.css') }}">
+  <script src="{{ url_for('static', filename='interactions.js') }}" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard') }}" aria-label="AeroOps home"><span class="brand-mark">✈</span><span><b>AeroOps</b><small>Airport operations</small></span></a>
+  <div class="nav-group"><div class="nav-label">WORKSPACE</div>
+    <a class="nav-item {% if section == 'Overview' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span class="nav-icon">⌂</span> Overview</a>
+    <a class="nav-item {% if section == 'Flights' %}active{% endif %}" href="{{ url_for('flights_page') }}"><span class="nav-icon">↗</span> Flight schedule</a>
+  </div>
+  <div class="nav-group"><div class="nav-label">RESOURCES</div>
+    {% for key, label, icon in [('gates','Gates','▦'),('aircraft','Aircraft','✈'),('airlines','Airlines','◉'),('staff','Staff','♙')] %}
+    <a class="nav-item {% if section == label %}active{% endif %}" href="{{ url_for('directory', kind=key) }}"><span class="nav-icon">{{ icon }}</span> {{ label }}</a>
+    {% endfor %}
+  </div>
+  <div class="sidebar-bottom"><span class="service-mark"></span><div><b>Airport operations</b><small>Local workspace</small></div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="breadcrumbs"><a href="{{ url_for('dashboard') }}">Operations</a><span>/</span>{{ section }}</div><div class="top-right"><span class="airport-name"><span class="location-mark">⌖</span><span>Mumbai International<small>BOM · India</small></span></span><span class="avatar" aria-label="Operations manager">AM</span></div></header>
+  <div class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+    <footer><span>AEROOPS</span><span>Airport operations management</span><span class="footer-right">CAPSTONE PROJECT</span></footer>
+  </div>
+</main>
+<dialog class="flight-dialog" id="flight-details" aria-labelledby="detail-flight-number">
+  <button type="button" class="dialog-x" data-close-flight-details aria-label="Close flight details">×</button>
+  <div class="dialog-label">FLIGHT DETAILS</div>
+  <div class="detail-title"><h2 id="detail-flight-number" data-detail-flight></h2><span class="pill" data-detail-status><i></i><span data-detail-status-text></span></span></div>
+  <div class="detail-route"><div><small>FROM</small><b data-detail-origin></b></div><div class="detail-route-line"><span class="detail-plane">✈</span><small>PLANNED ROUTE</small></div><div><small>TO</small><b data-detail-destination></b></div></div>
+  <div class="detail-grid"><div><small>SCHEDULED</small><b data-detail-time></b></div><div><small>AIRLINE</small><b data-detail-airline></b></div><div><small>AIRCRAFT</small><b data-detail-aircraft></b></div><div><small>GATE</small><b data-detail-gate></b></div><div><small>TERMINAL</small><b data-detail-terminal></b></div></div>
+  <p class="detail-note">Schedule and assignment information from this airport operations database.</p>
+</dialog>
+{% block scripts %}{% endblock %}
+</body></html>
